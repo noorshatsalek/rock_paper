@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Rock Paper Scissor AI</title>
+
+    <style>
+
+        body{
+
+            font-family: Arial;
+            background: linear-gradient(to right,#141e30,#243b55);
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+
+        }
+
+        h1{
+
+            font-size: 42px;
+            margin-bottom: 20px;
+
+        }
+
+        #mode{
+
+            margin-bottom: 25px;
+            font-size: 22px;
+
+        }
+
+        select{
+
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 8px;
+
+        }
+
+        .choices{
+
+            margin-top: 30px;
+
+        }
+
+        button{
+
+            padding: 15px 25px;
+            margin: 10px;
+            font-size: 22px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+
+        }
+
+        button:hover{
+
+            transform: scale(1.1);
+
+        }
+
+        #result{
+
+            margin-top: 30px;
+            font-size: 28px;
+
+        }
+
+        #scoreboard{
+
+            margin-top: 20px;
+            font-size: 24px;
+
+        }
+
+        .winner{
+
+            color: lime;
+
+        }
+
+        .loser{
+
+            color: red;
+
+        }
+
+        .draw{
+
+            color: yellow;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>🤖 Rock Paper Scissor AI</h1>
+
+    <div id="mode">
+
+        Difficulty:
+
+        <select id="difficulty">
+
+            <option value="easy">
+
+                Easy
+
+            </option>
+
+            <option value="medium">
+
+                Medium
+
+            </option>
+
+            <option value="hard">
+
+                Hard AI
+
+            </option>
+
+        </select>
+
+    </div>
+
+    <div class="choices">
+
+        <button onclick="playGame('Rock')">
+
+            ✊ Rock
+
+        </button>
+
+        <button onclick="playGame('Paper')">
+
+            ✋ Paper
+
+        </button>
+
+        <button onclick="playGame('Scissor')">
+
+            ✌ Scissor
+
+        </button>
+
+    </div>
+
+    <div id="result">
+
+        Choose your move!
+
+    </div>
+
+    <div id="scoreboard">
+
+        Player: 0 | Computer: 0 | Draw: 0
+
+    </div>
+
+
+    <script>
+
+        let playerScore = 0;
+
+        let computerScore = 0;
+
+        let drawScore = 0;
+
+
+        const choices = [
+
+            "Rock",
+            "Paper",
+            "Scissor"
+
+        ];
+
+
+        function playGame(userChoice){
+
+            const difficulty =
+            document.getElementById("difficulty").value;
+
+            let computerChoice;
+
+
+            if(difficulty === "easy"){
+
+                computerChoice =
+                randomChoice();
+
+            }
+
+
+            else if(difficulty === "medium"){
+
+                if(Math.random() < 0.5){
+
+                    computerChoice =
+                    getWinningMove(userChoice);
+
+                }
+
+                else{
+
+                    computerChoice =
+                    randomChoice();
+
+                }
+
+            }
+
+
+            else if(difficulty === "hard"){
+
+                computerChoice =
+                getWinningMove(userChoice);
+
+            }
+
+
+            let resultText = "";
+
+            let resultClass = "";
+
+
+            if(userChoice === computerChoice){
+
+                resultText =
+                "🤝 It's a Draw!";
+
+                resultClass = "draw";
+
+                drawScore++;
+
+            }
+
+
+            else if(
+
+                (userChoice === "Rock" &&
+                 computerChoice === "Scissor")
+
+                ||
+
+                (userChoice === "Paper" &&
+                 computerChoice === "Rock")
+
+                ||
+
+                (userChoice === "Scissor" &&
+                 computerChoice === "Paper")
+
+            ){
+
+                resultText =
+                "🎉 You Win!";
+
+                resultClass = "winner";
+
+                playerScore++;
+
+            }
+
+
+            else{
+
+                resultText =
+                "💀 Computer Wins!";
+
+                resultClass = "loser";
+
+                computerScore++;
+
+            }
+
+
+            document.getElementById("result")
+            .innerHTML =
+
+            `
+
+            You chose:
+            <b>${userChoice}</b>
+
+            <br><br>
+
+            Computer chose:
+            <b>${computerChoice}</b>
+
+            <br><br>
+
+            <span class="${resultClass}">
+            ${resultText}
+            </span>
+
+            `;
+
+
+            updateScoreboard();
+
+        }
+
+
+        function randomChoice(){
+
+            return choices[
+                Math.floor(Math.random()*3)
+            ];
+
+        }
+
+
+        function getWinningMove(userChoice){
+
+            if(userChoice === "Rock"){
+
+                return "Paper";
+
+            }
+
+            else if(userChoice === "Paper"){
+
+                return "Scissor";
+
+            }
+
+            else{
+
+                return "Rock";
+
+            }
+
+        }
+
+
+        function updateScoreboard(){
+
+            document.getElementById("scoreboard")
+            .textContent =
+
+            `Player: ${playerScore}
+             | Computer: ${computerScore}
+             | Draw: ${drawScore}`;
+
+        }
+
+    </script>
+
+</body>
+</html>
